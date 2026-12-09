@@ -1,11 +1,7 @@
-Noto Sans CJK Regular — subset OpenType Collection (modified)
+Noto Sans CJK Regular — unmodified OpenType Collection
 Copyright © 2014–2021 Adobe (http://www.adobe.com/).
 Designer credits retained inside the font name table.
 Licensed under SIL Open Font License, Version 1.1; see OFL.txt.
 Source: https://github.com/notofonts/noto-cjk/tree/main/Sans/OTC
-Original SHA-256: b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a
-Modification: glyph subset made with fontTools (BUILD_TOOLS/subset_cjk_font.py).
-Kept faces JP (index 0), KR (index 1), SC (index 2); all non-CJK glyphs, every character
-used by the game, KS X 1001 Hangul, GB2312 level 1, JIS X 0208 level 1 and Kana.
-Subset file: NotoSansCJK-Regular-OopsSubset.ttc
-Subset SHA-256: 507afee7cd34f3fb86e7eee3c929fc4ae7e5318bdbcba7be83b81b7b5148ca1c
+SHA-256: b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a
+Region faces used: JP index 0; KR index 1; SC index 2.
