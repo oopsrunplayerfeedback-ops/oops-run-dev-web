@@ -1,0 +1,28 @@
+{
+  "name": "oops-run-dev",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RACE_RELAY",
+        "class_name": "RaceRelay"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "RaceRelay"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

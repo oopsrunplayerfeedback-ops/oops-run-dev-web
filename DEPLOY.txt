@@ -1,0 +1,76 @@
+OOPS! RUN – ĐƯA LÊN CLOUDFLARE WORKERS BẰNG GITHUB DESKTOP
+==========================================================
+
+Thư mục này gồm:
+  public/          toàn bộ file game. index.wasm được lưu dạng index.wasm.gz, vì Workers
+                   chỉ nhận file tĩnh tối đa 25 MiB mà file wasm của Godot nặng 37,7 MB.
+  worker.js        trả index.wasm.gz về trình duyệt kèm header "Content-Encoding: gzip".
+                   Trình duyệt tự giải nén, Godot nhận đúng file gốc.
+  race_relay.js    MÁY CHỦ ĐUA ONLINE (Cloudflare Durable Object), thay cho máy chủ Render cũ.
+                   Game web tự kết nối tới wss://<tên miền đang mở>/ws, nên mỗi Worker
+                   (DEV, PLAYER) có máy chủ đua riêng, không phải sửa địa chỉ nào.
+  rpc_contract.js  danh sách lệnh online được phép (tạo tự động từ online_rpc_contract.json).
+  wrangler.jsonc   cấu hình Worker (tên Worker, thư mục public/, Durable Object RaceRelay).
+
+LẦN ĐẦU
+-------
+1. GitHub Desktop: tạo repo mới (ví dụ oops-run-web), hoặc dùng repo cũ.
+   Nếu dùng repo cũ của GitHub Pages: xóa hết file cũ (index.*, CNAME, base-config.js…).
+2. Chép TOÀN BỘ nội dung thư mục này (public/, worker.js, race_relay.js, rpc_contract.js,
+   wrangler.jsonc, DEPLOY.txt, OOPS_WORKERS_PACKAGE.txt) vào thư mục gốc của repo → Commit to main → Push origin.
+3. dash.cloudflare.com → Workers & Pages → Create application
+   → Get started (cạnh "Import a repository") → chọn tài khoản GitHub → chọn repo.
+   - Project name phải TRÙNG với "name" trong wrangler.jsonc (mặc định: oops-run).
+   - Build command: để trống. Deploy command: giữ mặc định "npx wrangler deploy".
+   → Save and Deploy. Mở thử link *.workers.dev Cloudflare đưa cho bạn.
+4. Gắn tên miền play.lexicascripts.com:
+   a. GitHub → repo cũ → Settings → Pages: xóa custom domain (nếu còn).
+   b. Cloudflare → lexicascripts.com → DNS → Records: xóa bản ghi CNAME "play"
+      đang trỏ về GitHub Pages.
+   c. Workers & Pages → oops-run → Settings → Domains & Routes → Add → Custom domain
+      → play.lexicascripts.com.
+
+MỖI LẦN CẬP NHẬT
+-----------------
+1. Xuất bản web từ Godot (hoặc BUILD_TOOLS/build_windows_web.py web --out <thư mục>).
+2. python3 BUILD_TOOLS/prepare_workers.py <thư mục bản web>
+   Lệnh này dừng lại (và giữ nguyên gói cũ) nếu bản web thiếu index.js / index.pck /
+   index.wasm, hoặc nếu --out trỏ vào repo git, thư mục bản web hay thư mục nguồn.
+   Màn hình tải tiếng Việt (oops-boot.js) được thêm tự động nếu bản web chưa có.
+3. Chép nội dung build/cloudflare_workers vào repo (ghi đè) → Commit → Push.
+   Cloudflare tự build và đưa bản mới lên sau khoảng 1 phút.
+
+BẢN DEV VÀ BẢN PLAYER
+---------------------
+Nên tách 2 Worker để thử bản DEV mà không ảnh hưởng người chơi:
+  bản DEV:    python3 BUILD_TOOLS/prepare_workers.py <web DEV> --name oops-run-dev
+              → repo riêng (ví dụ oops-run-dev-web) → chạy ở *.workers.dev
+  bản PLAYER: python3 BUILD_TOOLS/make_player.py
+              python3 BUILD_TOOLS/build_windows_web.py web --project build/PLAYER_SOURCE
+                      --godot <Godot> --out build/Web_PLAYER
+              python3 BUILD_TOOLS/prepare_workers.py build/Web_PLAYER
+              → repo oops-run-web → play.lexicascripts.com
+  OOPS_WORKERS_PACKAGE.txt trong gói ghi rõ Edition: DEV hay PLAYER.
+
+NGÀY TƯƠNG THÍCH (compatibility_date)
+-------------------------------------
+wrangler.jsonc dùng ngày đã thử nghiệm, ghim trong prepare_workers.py (COMPATIBILITY_DATE),
+không lấy theo đồng hồ máy. Chỉ nâng ngày sau khi đã thử lại Worker.
+
+MÁY CHỦ ĐUA ONLINE
+-------------------
+- Lần deploy đầu, Cloudflare tạo Durable Object "RaceRelay" (kiểu SQLite, dùng được trên gói
+  Free). Không cần bấm gì thêm.
+- Không còn phải chờ máy chủ "thức dậy" khoảng 1 phút như trên Render miễn phí.
+- Bản Windows/iOS/Android kết nối tới wss://play.lexicascripts.com/ws
+  (multiplayer/online_settings.json), nên dùng chung máy chủ với bản PLAYER trên web.
+- Gói Free có 100.000 request/ngày cho Durable Objects. Một phòng 4 người đang đua dùng khoảng
+  6 request/giây, tức khoảng 4–5 giờ đua mỗi ngày. Nếu game đông hơn, nâng lên Workers Paid.
+- Khi đã chạy ổn, có thể tắt dịch vụ cũ trên Render.
+
+KIỂM TRA SAU KHI ĐƯA LÊN
+-------------------------
+Mở game, nhấn F12 → tab Network → tải lại trang → bấm vào index.wasm:
+  Content-Type: application/wasm  và  Content-Encoding: gzip  → đúng.
+Thử online: mở game trên 2 máy (hoặc 2 trình duyệt), một bên "Tạo phòng", bên kia nhập mã.
+Trong tab Network, mục "ws" phải có trạng thái 101 và địa chỉ wss://<tên miền>/ws.
