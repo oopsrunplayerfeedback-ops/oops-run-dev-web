@@ -12,3 +12,20 @@
     },
   });
 })();
+
+// Góp ý & báo lỗi: bản gốc mở Google Biểu mẫu. Trên Cloudflare, góp ý có trang riêng
+// /feedback (lưu trên Worker, báo về Gmail), nên khi game mở Google Biểu mẫu thì mở trang này.
+(() => {
+  const open = window.open.bind(window);
+  window.open = (url, ...rest) => {
+    try {
+      const target = new URL(String(url), location.href);
+      if (/(^|\.)docs\.google\.com$/i.test(target.hostname) && target.pathname.startsWith("/forms/")
+          || /(^|\.)forms\.gle$/i.test(target.hostname)) {
+        const lang = target.searchParams.get("hl") || target.searchParams.get("lang") || "";
+        url = "/feedback" + (lang ? "?lang=" + encodeURIComponent(lang) : "");
+      }
+    } catch {}
+    return open(url, ...rest);
+  };
+})();

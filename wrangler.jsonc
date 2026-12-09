@@ -11,6 +11,10 @@
       {
         "name": "RACE_RELAY",
         "class_name": "RaceRelay"
+      },
+      {
+        "name": "FEEDBACK_BOX",
+        "class_name": "FeedbackBox"
       }
     ]
   },
@@ -20,8 +24,22 @@
       "new_sqlite_classes": [
         "RaceRelay"
       ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "FeedbackBox"
+      ]
     }
   ],
+  // Gmail notice for new feedback (see feedback_mail.js). Recipient and sender are
+  // secrets in the Cloudflare dashboard: FEEDBACK_TO, FEEDBACK_FROM. Admin password: ADMIN_KEY.
+  "send_email": [
+    {
+      "name": "FEEDBACK_MAIL"
+    }
+  ],
+  "keep_vars": true,
   "observability": {
     "enabled": true
   }
