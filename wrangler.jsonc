@@ -1,12 +1,6 @@
 {
   "name": "oops-run-dev",
   "main": "worker.js",
-  // Tên miền riêng của game. Cloudflare tự gắn khi deploy (tên miền phải nằm trong tài khoản này).
-  // Đường dẫn *.workers.dev cũ vẫn chạy song song.
-  "routes": [
-    { "pattern": "play.lexicascripts.com", "custom_domain": true }
-  ],
-  "workers_dev": true,
   "compatibility_date": "2026-12-08",
   "assets": {
     "directory": "./public",
