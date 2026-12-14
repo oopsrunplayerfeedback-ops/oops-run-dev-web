@@ -89,6 +89,34 @@ body {
 	text-align: center;
 	z-index: 1;
 }
+#player-count {
+	position: absolute;
+	top: 16px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: rgba(17, 35, 58, 0.9);
+	border: 1px solid #24496a;
+	color: #9db4cb;
+	font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+#player-count[hidden] {
+	display: none;
+}
+#player-count .dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #45d483;
+}
+#player-count .online {
+	color: #fff;
+}
 .seo-text {
 	position: absolute;
 	width: 1px;
@@ -110,7 +138,7 @@ body {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OOPS! RUN · Obstacle Racing Game">
 <meta name="twitter:description" content="Race through traps across Worlds 01–100 and race friends online. Play now in your browser.">
-<meta name="twitter:image" content="https://play.lexicascripts.com/index.png">
+<meta name="twitter:image" content="https://play.lexicascripts.com/og-image.png">
 <meta name="theme-color" content="#0a1726">
 <script type="application/ld+json">
 {
@@ -118,7 +146,8 @@ body {
   "@type": "VideoGame",
   "name": "OOPS! RUN",
   "url": "https://play.lexicascripts.com/",
-  "image": "https://play.lexicascripts.com/index.png",
+  "image": "https://play.lexicascripts.com/og-image.png",
+  "screenshot": ["https://play.lexicascripts.com/site/img/menu.webp", "https://play.lexicascripts.com/site/img/worlds.webp", "https://play.lexicascripts.com/site/img/online.webp"],
   "description": "A free obstacle racing game in your browser: dodge traps across Worlds 01–100, build your base and race friends online in groups of 2–4.",
   "genre": ["Platformer", "Runner", "Party"],
   "gamePlatform": ["Web browser", "Windows", "Android"],
@@ -134,7 +163,9 @@ body {
 <meta property="og:title" content="OOPS! RUN · Obstacle Racing Game">
 <meta property="og:description" content="Race through traps across Worlds 01–100 and race friends online. Play now in your browser, no install needed.">
 <meta property="og:url" content="https://play.lexicascripts.com/">
-<meta property="og:image" content="https://play.lexicascripts.com/index.png">
+<meta property="og:image" content="https://play.lexicascripts.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script src="base-config.js"></script>
 </head>
 	<body>
@@ -154,16 +185,29 @@ body {
 			<p>Online racing for 2–4 players: create a room, send the 8-character code to your friends and race together over Wi-Fi, 4G or 5G.
 			Available in 5 languages: English, 한국어, 日本語, 简体中文, Español.</p>
 			<p>Controls: W A S D or the arrow keys to move, Space to jump, Shift to dash.</p>
-			<p><a href="/feedback">Feedback &amp; bug reports</a></p>
+			<nav>
+				<a href="/how-to-play/">How to play</a> ·
+				<a href="/online-racing/">Online racing with friends</a> ·
+				<a href="/worlds/">100 worlds, your base and outfits</a> ·
+				<a href="/faq/">FAQ</a> ·
+				<a href="/feedback">Feedback &amp; bug reports</a>
+			</nav>
+			<p>
+				<a href="/ko/how-to-play/" hreflang="ko" lang="ko">한국어</a> ·
+				<a href="/ja/how-to-play/" hreflang="ja" lang="ja">日本語</a> ·
+				<a href="/zh/how-to-play/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> ·
+				<a href="/es/how-to-play/" hreflang="es" lang="es">Español</a>
+			</p>
 		</main>
 
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
+			<div id="player-count" hidden><span class="dot"></span><span class="online"></span><span class="sep">·</span><span class="total"></span></div>
 		</div>
 
-		<script src="oops-relay.js"></script>
+		<script src="oops-relay.js?v=2"></script>
 		<script src="index.js"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34360564,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};

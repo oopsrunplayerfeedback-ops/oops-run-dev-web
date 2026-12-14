@@ -8,6 +8,7 @@
 
 export { RaceRelay } from "./race_relay.js";
 export { FeedbackBox } from "./feedback_box.js";
+export { PlayerStats } from "./player_stats.js";
 import { mailFeedback, mailReady } from "./feedback_mail.js";
 
 const PRECOMPRESSED = {
@@ -50,6 +51,32 @@ export default {
   },
 };
 
+// ------------------------------------------------------------ player counter API
+// POST /api/presence  {id}      the game page says "still playing" (player_stats.js)
+// GET  /api/stats               { online, total } for the pages to show
+async function stats(request, env, url) {
+  if (!env.PLAYER_STATS) return reply({ ok: false, error: "not_configured" }, 503);
+  const counter = env.PLAYER_STATS.get(env.PLAYER_STATS.idFromName("stats"));
+  if (url.pathname === "/api/presence" && request.method === "POST") {
+    const origin = request.headers.get("Origin");
+    if (origin && new URL(origin).host !== url.host) return reply({ ok: false, error: "origin" }, 403);
+    if (Number(request.headers.get("Content-Length") || 0) > 500) return reply({ ok: false, error: "too_large" }, 413);
+    let body;
+    try { body = await request.json(); } catch { return reply({ ok: false, error: "bad_request" }, 400); }
+    const answer = await counter.fetch(new Request("https://stats/ping", {
+      method: "POST", body: JSON.stringify({ id: body && body.id, who: await hashWho(request, env) }),
+    }));
+    return reply(await answer.json());
+  }
+  if (url.pathname === "/api/stats" && (request.method === "GET" || request.method === "HEAD")) {
+    const value = await (await counter.fetch(new Request("https://stats/stats"))).json();
+    return new Response(JSON.stringify({ online: value.online, total: value.total }), {
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=15" },
+    });
+  }
+  return reply({ ok: false, error: "not_found" }, 404);
+}
+
 // ------------------------------------------------------------ feedback API
 // POST /api/feedback            player sends feedback (from /feedback)
 // GET  /api/admin/list          admin: list entries      } every /api/admin call needs the
@@ -78,6 +105,7 @@ async function hashWho(request, env) {
 }
 
 async function api(request, env, ctx, url) {
+  if (url.pathname === "/api/presence" || url.pathname === "/api/stats") return stats(request, env, url);
   const box = env.FEEDBACK_BOX.get(env.FEEDBACK_BOX.idFromName("feedback"));
   const inner = (path, init) => box.fetch(new Request("https://feedback" + path, init));
 

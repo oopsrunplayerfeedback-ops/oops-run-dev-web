@@ -15,6 +15,10 @@
       {
         "name": "FEEDBACK_BOX",
         "class_name": "FeedbackBox"
+      },
+      {
+        "name": "PLAYER_STATS",
+        "class_name": "PlayerStats"
       }
     ]
   },
@@ -29,6 +33,12 @@
       "tag": "v2",
       "new_sqlite_classes": [
         "FeedbackBox"
+      ]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": [
+        "PlayerStats"
       ]
     }
   ],
