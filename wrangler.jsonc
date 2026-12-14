@@ -39,6 +39,8 @@
       "name": "FEEDBACK_MAIL"
     }
   ],
+  // Tên hiện ở tiêu đề email góp ý, để phân biệt với bản người chơi (player/wrangler.jsonc).
+  "vars": { "SITE_NAME": "OOPS! RUN DEV" },
   "keep_vars": true,
   "observability": {
     "enabled": true
