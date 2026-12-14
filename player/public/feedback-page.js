@@ -2,11 +2,6 @@
 // Words come from feedback_i18n.json (the game's own translations) plus EXTRA below.
 (() => {
   const EXTRA = {
-    vi: { privacy: "Góp ý được gửi thẳng đến đội OOPS! RUN, không qua dịch vụ ngoài. Không cần tài khoản. Đừng ghi mật khẩu hay thông tin nhạy cảm.",
-      contact: "Email hoặc tên để chúng tôi trả lời (không bắt buộc)", online: "Đua online",
-      sending: "Đang gửi…", ok: "Đã gửi! Cảm ơn bạn đã giúp OOPS! RUN tốt hơn.", empty: "Hãy viết nội dung góp ý.",
-      link: "Link ảnh/video phải bắt đầu bằng http:// hoặc https://", too_many: "Bạn gửi hơi nhanh, hãy thử lại sau ít phút.",
-      failed: "Chưa gửi được. Kiểm tra mạng rồi thử lại." },
     en: { privacy: "Your feedback goes straight to the OOPS! RUN team, with no outside service. No account needed. Don't include passwords or sensitive data.",
       contact: "Email or name so we can reply (optional)", online: "Online racing",
       sending: "Sending…", ok: "Sent! Thank you for helping make OOPS! RUN better.", empty: "Please write your feedback.",
@@ -42,7 +37,7 @@
     return EXTRA[short.slice(0, 2)] ? short.slice(0, 2) : "";
   };
   let code = pick(params.get("lang")) || pick(params.get("hl")) || pick(localStorage.getItem("oops-feedback-lang") || "")
-    || pick(navigator.language) || "vi";
+    || pick(navigator.language) || "en";
   let words = null;
   const $ = (selector) => document.querySelector(selector);
   const form = $("#feedback");
@@ -73,7 +68,7 @@
     translate();
   });
 
-  fetch("feedback_i18n.json?v=cf1").then((r) => r.ok ? r.json() : null).then((data) => { words = data; translate(); })
+  fetch("feedback_i18n.json?v=cf2").then((r) => r.ok ? r.json() : null).then((data) => { words = data; translate(); })
     .catch(() => translate());
   translate();
 

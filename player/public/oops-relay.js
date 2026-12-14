@@ -1,5 +1,5 @@
-// Bản gốc kết nối tới máy chủ đua cũ trên Render. Trên Cloudflare, máy chủ đua
-// (race_relay.js) chạy ngay trên tên miền này tại /ws, nên đổi địa chỉ khi game mở kết nối.
+// The game build connects to the old race server on Render. On Cloudflare the race server
+// (race_relay.js) runs on this same domain at /ws, so the address is swapped when the game connects.
 (() => {
   const local = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
   let wrapped;
@@ -13,8 +13,8 @@
   });
 })();
 
-// Góp ý & báo lỗi: bản gốc mở Google Biểu mẫu. Trên Cloudflare, góp ý có trang riêng
-// /feedback (lưu trên Worker, báo về Gmail), nên khi game mở Google Biểu mẫu thì mở trang này.
+// Feedback & bug reports: the game build opens a Google Form. On Cloudflare feedback has its own
+// page at /feedback (stored on the Worker, emailed to the team), so that page opens instead.
 (() => {
   const open = window.open.bind(window);
   window.open = (url, ...rest) => {
