@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>OOPS! RUN · Góp ý & báo lỗi</title>
+<title>OOPS! RUN · Feedback & bug reports</title>
 <link rel="icon" href="index.icon.png">
 <style>
 *{box-sizing:border-box}
@@ -37,37 +37,37 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #
 <main>
   <header>
     <strong>OOPS! RUN</strong>
-    <label style="margin:0"><span data-t="28">Ngôn ngữ</span>
+    <label style="margin:0"><span data-t="28">Language</span>
       <select id="lang">
-        <option value="vi">Tiếng Việt</option><option value="en">English</option><option value="ko">한국어</option>
+        <option value="en">English</option><option value="ko">한국어</option>
         <option value="ja">日本語</option><option value="zh_CN">简体中文</option><option value="es">Español</option>
       </select>
     </label>
   </header>
-  <a class="back-game" href="./" data-t="31">← Quay lại game</a>
-  <h1 data-t="0">Góp ý & báo lỗi</h1>
-  <p data-t="1">Giúp OOPS! RUN tốt hơn</p>
+  <a class="back-game" href="./" data-t="31">← Back to game</a>
+  <h1 data-t="0">Feedback & bug reports</h1>
+  <p data-t="1">Help improve OOPS! RUN</p>
   <p class="muted" data-x="privacy"></p>
 
   <form id="feedback" novalidate>
-    <label data-t="3">Loại góp ý</label>
+    <label data-t="3">Feedback type</label>
     <div class="kinds" role="radiogroup">
-      <label><input type="radio" name="kind" value="bug" checked> <span data-t="4">Báo lỗi khi chơi</span></label>
-      <label><input type="radio" name="kind" value="idea"> <span data-t="5">Đề xuất cải thiện</span></label>
-      <label><input type="radio" name="kind" value="praise"> <span data-t="6">Chia sẻ trải nghiệm</span></label>
+      <label><input type="radio" name="kind" value="bug" checked> <span data-t="4">Report a bug</span></label>
+      <label><input type="radio" name="kind" value="idea"> <span data-t="5">Suggest an improvement</span></label>
+      <label><input type="radio" name="kind" value="praise"> <span data-t="6">Share your experience</span></label>
     </div>
 
-    <label for="area" data-t="7">Phần liên quan</label>
+    <label for="area" data-t="7">Related area</label>
     <select id="area">
       <option value="" data-t="30"></option>
-      <option value="World & bẫy" data-t="8"></option>
-      <option value="Căn cứ & công trình" data-t="9"></option>
-      <option value="Trang trí" data-t="10"></option>
-      <option value="Nhân vật & trang phục" data-t="11"></option>
-      <option value="Xu, cửa hàng & lưu tiến trình" data-t="12"></option>
-      <option value="Giao diện & ngôn ngữ" data-t="13"></option>
-      <option value="Đồ họa, FPS & âm thanh" data-t="14"></option>
-      <option value="Đua online" data-x="online"></option>
+      <option value="Worlds & traps" data-t="8"></option>
+      <option value="Base & buildings" data-t="9"></option>
+      <option value="Decorations" data-t="10"></option>
+      <option value="Characters & outfits" data-t="11"></option>
+      <option value="Coins, shop & saves" data-t="12"></option>
+      <option value="Interface & language" data-t="13"></option>
+      <option value="Graphics, FPS & audio" data-t="14"></option>
+      <option value="Online racing" data-x="online"></option>
     </select>
 
     <label for="rating" data-t="15"></label>
@@ -91,12 +91,12 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #
 
     <div class="trap" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
 
-    <button type="submit" data-t="26">Gửi góp ý</button>
+    <button type="submit" data-t="26">Send feedback</button>
     <div id="result" class="message" role="status" hidden></div>
   </form>
-  <a class="back-game" href="./" data-t="31">← Quay lại game</a>
+  <a class="back-game" href="./" data-t="31">← Back to game</a>
   <p id="return-help" class="muted" data-t="34" hidden></p>
 </main>
-<script src="feedback-page.js?v=cf1"></script>
+<script src="feedback-page.js?v=cf2"></script>
 </body>
 </html>
