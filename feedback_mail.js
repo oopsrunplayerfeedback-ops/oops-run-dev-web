@@ -25,7 +25,8 @@ export function mailReady(env) {
 export async function mailFeedback(env, entry, adminUrl) {
   if (!mailReady(env)) return "not_configured";
   const kind = KIND_LABEL[entry.kind] || entry.kind;
-  const subject = `[OOPS! RUN] ${kind} #${entry.id}: ${oneLine(entry.description).slice(0, 60)}`;
+  const site = env.SITE_NAME || "OOPS! RUN";
+  const subject = `[${site}] ${kind} #${entry.id}: ${oneLine(entry.description).slice(0, 60)}`;
   const lines = [
     `${kind}  ·  #${entry.id}  ·  ${new Date(entry.created).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}`,
     "",
@@ -43,7 +44,7 @@ export async function mailFeedback(env, entry, adminUrl) {
   ].filter((line) => line !== null);
   const replyTo = isEmail(entry.contact) ? `Reply-To: ${entry.contact}\r\n` : "";
   const raw =
-    `From: ${header("OOPS! RUN Góp ý")} <${env.FEEDBACK_FROM}>\r\n` +
+    `From: ${header(site + " Góp ý")} <${env.FEEDBACK_FROM}>\r\n` +
     `To: <${env.FEEDBACK_TO}>\r\n` +
     replyTo +
     `Subject: ${header(subject)}\r\n` +

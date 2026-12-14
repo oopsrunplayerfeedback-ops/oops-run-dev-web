@@ -1,0 +1,31 @@
+// OOPS! RUN – BẢN NGƯỜI CHƠI (PLAYER), chạy ở https://play.lexicascripts.com
+// Dùng chung mã Worker với bản DEV (../worker.js, ../race_relay.js, ../feedback_*.js)
+// nhưng có Worker, máy chủ đua online và kho góp ý RIÊNG.
+// Trên Cloudflare, Worker "oops-run" build từ repo này với
+//   Deploy command: npx wrangler deploy -c player/wrangler.jsonc
+{
+  "name": "oops-run",
+  "main": "../worker.js",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "RACE_RELAY", "class_name": "RaceRelay" },
+      { "name": "FEEDBACK_BOX", "class_name": "FeedbackBox" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RaceRelay"] },
+    { "tag": "v2", "new_sqlite_classes": ["FeedbackBox"] }
+  ],
+  // Góp ý báo về Gmail. Secret đặt trên Cloudflare: ADMIN_KEY, FEEDBACK_TO, FEEDBACK_FROM.
+  "send_email": [
+    { "name": "FEEDBACK_MAIL" }
+  ],
+  "vars": { "SITE_NAME": "OOPS! RUN" },
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
