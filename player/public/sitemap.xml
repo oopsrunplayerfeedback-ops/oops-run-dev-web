@@ -1,9 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://play.lexicascripts.com/</loc>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://play.lexicascripts.com/sitemap-main.xml</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
+  </sitemap>
+  <sitemap>
+    <loc>https://play.lexicascripts.com/sitemap-en.xml</loc>
+    <lastmod>2026-12-14</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://play.lexicascripts.com/sitemap-ko.xml</loc>
+    <lastmod>2026-12-14</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://play.lexicascripts.com/sitemap-ja.xml</loc>
+    <lastmod>2026-12-14</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://play.lexicascripts.com/sitemap-zh.xml</loc>
+    <lastmod>2026-12-14</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://play.lexicascripts.com/sitemap-es.xml</loc>
+    <lastmod>2026-12-14</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://play.lexicascripts.com/sitemap-images.xml</loc>
+    <lastmod>2026-12-14</lastmod>
+  </sitemap>
+</sitemapindex>

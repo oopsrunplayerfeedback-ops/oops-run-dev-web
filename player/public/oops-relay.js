@@ -29,3 +29,45 @@
     return open(url, ...rest);
   };
 })();
+
+// Player counter: tells the Worker this game page is open, about every 45 seconds while it
+// is visible (player_stats.js). It sends only a random id kept in this browser, nothing
+// personal. The answer is shown on the loading screen: "N playing now · N players so far".
+(() => {
+  const KEY = "oops-player-id";
+  let id = "";
+  try { id = localStorage.getItem(KEY) || ""; } catch {}
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
+    id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    try { localStorage.setItem(KEY, id); } catch {}
+  }
+  const WORDS = {
+    en: ["{n} playing now", "{n} players so far"],
+    ko: ["{n}명 플레이 중", "누적 플레이어 {n}명"],
+    ja: ["{n}人がプレイ中", "これまでのプレイヤー {n}人"],
+    zh: ["{n} 人正在玩", "累计玩家 {n} 人"],
+    es: ["{n} jugando ahora", "{n} jugadores en total"],
+  };
+  const lang = String(navigator.language || "en").slice(0, 2).toLowerCase();
+  const words = WORDS[lang] || WORDS.en;
+  const format = (n) => { try { return new Intl.NumberFormat(navigator.language).format(n); } catch { return String(n); } };
+  function show(stats) {
+    const box = document.getElementById("player-count");
+    if (!box || !stats || typeof stats.online !== "number" || typeof stats.total !== "number") return;
+    box.querySelector(".online").textContent = words[0].replace("{n}", format(Math.max(1, stats.online)));
+    box.querySelector(".total").textContent = words[1].replace("{n}", format(Math.max(1, stats.total)));
+    box.hidden = false;
+  }
+  async function ping() {
+    if (document.visibilityState === "hidden") return;
+    try {
+      const response = await fetch("/api/presence", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }), keepalive: true,
+      });
+      if (response.ok) show(await response.json());
+    } catch {}
+  }
+  ping();
+  setInterval(ping, 45e3);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") ping(); });
+})();
