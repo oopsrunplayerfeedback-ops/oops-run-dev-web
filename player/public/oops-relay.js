@@ -55,8 +55,8 @@
   function show(stats) {
     const box = document.getElementById("player-count");
     if (!box || !stats || typeof stats.online !== "number" || typeof stats.total !== "number") return;
-    box.querySelector(".online").textContent = words[0].replace("{n}", format(Math.max(1, stats.online)));
-    box.querySelector(".total").textContent = words[1].replace("{n}", format(Math.max(1, stats.total)));
+    box.querySelector(".online").textContent = words[0].replace("{n}", format(stats.online));
+    box.querySelector(".total").textContent = words[1].replace("{n}", format(stats.total));
     box.hidden = false;
   }
   async function ping() {
