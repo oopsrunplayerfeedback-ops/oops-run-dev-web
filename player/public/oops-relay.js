@@ -1,5 +1,6 @@
-// The game build connects to the old race server on Render. On Cloudflare the race server
-// (race_relay.js) runs on this same domain at /ws, so the address is swapped when the game connects.
+// Builds before 32.11.3 connect to the old race server on Render. On Cloudflare the race server
+// (race_relay.js) runs on this same domain at /ws, so that address is swapped when the game connects.
+// 32.11.3 and later already connect to /ws on this domain; this stays for players with an old cached build.
 (() => {
   const local = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
   let wrapped;
@@ -13,7 +14,7 @@
   });
 })();
 
-// Feedback & bug reports: the game build opens a Google Form. On Cloudflare feedback has its own
+// Feedback & bug reports: builds before 32.11.3 may open a Google Form. On Cloudflare feedback has its own
 // page at /feedback (stored on the Worker, emailed to the team), so that page opens instead.
 (() => {
   const open = window.open.bind(window);
