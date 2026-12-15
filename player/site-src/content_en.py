@@ -2,7 +2,7 @@ UI = {
     "html_lang": "en", "hreflang": "en", "og_locale": "en_US", "prefix": "", "name": "English",
     "nav": {"how-to-play": "How to play", "online-racing": "Online racing", "worlds": "Worlds & base", "faq": "FAQ"},
     "play": "▶ Play now – free", "play_short": "Play now", "home": "OOPS! RUN",
-    "online": "{n} playing now", "total": "{n} players so far",
+    "online": "{n} playing now", "total": "{n} players so far", "total_one": "{n} player so far",
     "lang_label": "Language", "feedback": "Feedback & bug reports",
     "footer": "OOPS! RUN is a free obstacle racing game you play in your browser on computer, phone or tablet.",
     "more": "More about OOPS! RUN", "skip": "Skip to content",

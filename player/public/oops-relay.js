@@ -43,11 +43,11 @@
     try { localStorage.setItem(KEY, id); } catch {}
   }
   const WORDS = {
-    en: ["{n} playing now", "{n} players so far"],
+    en: ["{n} playing now", "{n} players so far", "{n} player so far"],
     ko: ["{n}명 플레이 중", "누적 플레이어 {n}명"],
     ja: ["{n}人がプレイ中", "これまでのプレイヤー {n}人"],
     zh: ["{n} 人正在玩", "累计玩家 {n} 人"],
-    es: ["{n} jugando ahora", "{n} jugadores en total"],
+    es: ["{n} jugando ahora", "{n} jugadores en total", "{n} jugador en total"],
   };
   const lang = String(navigator.language || "en").slice(0, 2).toLowerCase();
   const words = WORDS[lang] || WORDS.en;
@@ -56,7 +56,8 @@
     const box = document.getElementById("player-count");
     if (!box || !stats || typeof stats.online !== "number" || typeof stats.total !== "number") return;
     box.querySelector(".online").textContent = words[0].replace("{n}", format(stats.online));
-    box.querySelector(".total").textContent = words[1].replace("{n}", format(stats.total));
+    const totalWord = (stats.total === 1 && words[2]) || words[1]; // "1 player so far", not "1 players"
+    box.querySelector(".total").textContent = totalWord.replace("{n}", format(stats.total));
     box.hidden = false;
   }
   async function ping() {
