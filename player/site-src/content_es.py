@@ -2,7 +2,7 @@ UI = {
     "html_lang": "es", "hreflang": "es", "og_locale": "es_ES", "prefix": "/es", "name": "Español",
     "nav": {"how-to-play": "Cómo jugar", "online-racing": "Carreras online", "worlds": "Mundos y base", "faq": "Preguntas frecuentes"},
     "play": "▶ Jugar gratis ahora", "play_short": "Jugar", "home": "OOPS! RUN",
-    "online": "{n} jugando ahora", "total": "{n} jugadores en total",
+    "online": "{n} jugando ahora", "total": "{n} jugadores en total", "total_one": "{n} jugador en total",
     "lang_label": "Idioma", "feedback": "Comentarios y errores",
     "footer": "OOPS! RUN es un juego gratuito de carreras de obstáculos que se juega en el navegador del ordenador, el móvil o la tableta.",
     "more": "Más sobre OOPS! RUN", "skip": "Saltar al contenido",
@@ -89,7 +89,7 @@ PAGES = {
     ],
 },
 "faq": {
-    "title": "Preguntas frecuentes de OOPS! RUN – Gratis, móvil, online y guardado",
+    "title": "OOPS! RUN: preguntas frecuentes – gratis, móvil y online",
     "desc": "Respuestas sobre OOPS! RUN: si es gratis, si funciona en el móvil, cómo jugar con amigos, qué navegadores e idiomas admite y cómo se guarda el progreso.",
     "h1": "Preguntas frecuentes",
     "intro": "Respuestas rápidas para jugar a OOPS! RUN en el navegador.",

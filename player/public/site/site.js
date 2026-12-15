@@ -13,7 +13,9 @@
       const stats = await response.json();
       if (typeof stats.online !== "number" || typeof stats.total !== "number") return;
       box.querySelectorAll("[data-stat]").forEach((el) => {
-        el.textContent = el.dataset.label.replace("{n}", format(stats[el.dataset.stat]));
+        const n = stats[el.dataset.stat];
+        const label = (n === 1 && el.dataset.labelOne) || el.dataset.label;
+        el.textContent = label.replace("{n}", format(n));
       });
       box.hidden = false;
     } catch {}

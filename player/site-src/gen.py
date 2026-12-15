@@ -11,11 +11,11 @@ import content_en, content_ko, content_ja, content_zh, content_es
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 SITE = "https://play.lexicascripts.com"
-TODAY = "2026-12-14"
+TODAY = "2026-12-15"
 LANGS = [content_en, content_ko, content_ja, content_zh, content_es]
 ORDER = ["how-to-play", "online-racing", "worlds", "faq"]
 IMAGES = {"guide": "guide", "online": "online", "worlds": "worlds", "menu": "menu"}
-ASSET_V = "1"
+ASSET_V = "2"
 
 esc = lambda s: html.escape(s, quote=True)
 
@@ -93,9 +93,11 @@ def page_html(lang, page):
         f'<li><a href="{path_of(lang, key)}"><b>{esc(ui["nav"][key])}</b><span>{esc(lang.PAGES[key]["desc"])}</span></a></li>'
         for key in ORDER if key != page)
     fb_lang = {"zh-Hans": "zh_CN"}.get(ui["hreflang"], ui["hreflang"])
+    # "1 player so far", not "1 players so far": languages with a plural form give total_one.
+    one = f' data-label-one="{esc(ui["total_one"])}"' if "total_one" in ui else ""
     stats = (f'<p class="stats" hidden><span class="dot" aria-hidden="true"></span>'
              f'<span data-stat="online" data-label="{esc(ui["online"])}"></span><span class="sep" aria-hidden="true">·</span>'
-             f'<span data-stat="total" data-label="{esc(ui["total"])}"></span></p>')
+             f'<span data-stat="total" data-label="{esc(ui["total"])}"{one}></span></p>')
     return f"""<!DOCTYPE html>
 <html lang="{ui['html_lang']}">
 <head>
@@ -180,7 +182,7 @@ def sitemaps():
         files.append(name)
     main = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n"
-            f"  <url>\n    <loc>{SITE}/feedback</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>0.3</priority>\n  </url>\n</urlset>\n")
+            "</urlset>\n")  # /feedback is noindex, so it stays out of the sitemap.
     write("sitemap-main.xml", main)
     image_pages = {"/": ["og-image.png", "site/img/menu.webp"]}
     for lang in LANGS:
